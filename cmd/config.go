@@ -1,14 +1,14 @@
 /*
 Copyright © 2026 NAME HERE <EMAIL ADDRESS>
-
 */
 package cmd
 
 import (
 	"fmt"
 	"os"
-	"github.com/spf13/cobra"
+
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/spf13/cobra"
 )
 
 // configCmd represents the config command
@@ -22,11 +22,16 @@ Cobra is a CLI library for Go that empowers applications.
 This application is a tool to generate the needed files
 to quickly create a Cobra application.`,
 	Run: func(cmd *cobra.Command, args []string) {
-		p := tea.NewProgram(initialModel(), tea.WithAltScreen())
-	    if _, err := p.Run(); err != nil {
-	        fmt.Printf("Alas, there's been an error: %v", err)
-	        os.Exit(1)
-	    }
+		dayo := initialModel()
+
+		dayo.addDayolect("test")
+		dayo.addDayolect("test 2")
+
+		p := tea.NewProgram(dayo, tea.WithAltScreen())
+		if _, err := p.Run(); err != nil {
+			fmt.Printf("Alas, there's been an error: %v", err)
+			os.Exit(1)
+		}
 	},
 }
 
